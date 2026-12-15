@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Fogaça · Business Analyst / Requirements Engineer</title>
+<meta name="description" content="Business Analyst / Requirements Engineer. EU citizen (Italian), no visa sponsorship required. Portfolio presented as a BPMN process.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="canonical" href="https://fxgvcv.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fxgvcv.github.io/">
+<meta property="og:title" content="Gabriel Fogaça · Business Analyst / Requirements Engineer">
+<meta property="og:description" content="Business Analyst / Requirements Engineer. EU citizen (Italian), no visa sponsorship required. Case studies presented as a BPMN process.">
+<meta property="og:image" content="https://fxgvcv.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gabriel Fogaça, Business Analyst / Requirements Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gabriel Fogaça · Business Analyst / Requirements Engineer">
+<meta name="twitter:description" content="Business Analyst / Requirements Engineer. EU citizen (Italian), no visa sponsorship required. Case studies presented as a BPMN process.">
+<meta name="twitter:image" content="https://fxgvcv.github.io/assets/og-image.png">
+<link rel="preload" href="fonts/red-hat-text-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/red-hat-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* self-hosted fonts (SIL OFL 1.1, see fonts/OFL.txt): no request to Google, so no visitor IP leaves the site */
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/red-hat-display-500.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/red-hat-display-700.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/red-hat-text-400.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/red-hat-text-500.woff2) format("woff2")}
+@font-face{font-family:"Red Hat Text";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/red-hat-text-700.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--canvas:light-dark(#f3f5f8,#0f141b);--dot:light-dark(#d3dae4,#222b38);--ink:light-dark(#1c2533,#e5eaf1);--mute:light-dark(#5a6678,#9aa6b8);
+--paper:light-dark(#ffffff,#171f2b);--soft:light-dark(#eef2f8,#1e2836);--line:light-dark(#dde3ec,#2b3647);
+--flow:light-dark(#5876a8,#7f9bcc);--start:#3f9d86;--gate:#f0b54a;--end:#d9493f;--wait:light-dark(#e07a26,#f0944a);--wait-ink:light-dark(#a8540f,#f4a764);--hl:light-dark(#2f7f6c,#6cc7b0);--shadow:light-dark(#1c253314,#00000059)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+.js,.js body{height:100%;overflow:hidden}
+body{background:var(--canvas);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.12;margin:0 0 .45em}
+p{margin:0 0 .9em}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--flow)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--flow);outline-offset:3px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:16px;height:60px;padding:0 clamp(12px,3vw,28px);background:color-mix(in srgb,var(--canvas) 86%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar b{font:700 17px "Red Hat Display";margin-right:auto;white-space:nowrap}
+.path{display:flex;gap:2px}
+.path button{border:0;background:none;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap;min-height:40px}
+.path button[aria-current=true]{background:var(--soft);color:var(--ink);font-weight:700}
+.bar .cv{font-weight:700;font-size:14px;white-space:nowrap;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;text-decoration:none}
+
+/* world */
+.js #world{position:absolute;left:0;top:0;width:100vw;height:100dvh;will-change:transform}
+.js .grid{position:absolute;left:-100vw;top:-300dvh;width:700vw;height:700dvh;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.5px);background-size:26px 26px}
+.js #flows{position:absolute;left:-100vw;top:-300dvh;width:700vw;height:700dvh;pointer-events:none;overflow:visible}
+#flows .sq{fill:none;stroke:var(--flow);stroke-width:4;stroke-linejoin:round}
+#flows .as{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:7 7;opacity:.8}
+#flows .mk{fill:var(--flow)}
+
+.st{display:grid;place-items:center;padding:126px 128px 76px}
+.js .st{position:absolute;width:100vw;height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;align-items:start}
+.js .st>*{margin-block:auto}
+.st:focus{outline:none}
+
+/* start & end events */
+.ev{width:clamp(140px,19vw,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:22px;font:700 clamp(17px,1.9vw,22px)/1.2 "Red Hat Display";position:relative;z-index:1;border:0;flex:none}
+.ev.s{background:color-mix(in srgb,var(--start) 14%,var(--paper));color:var(--ink);cursor:pointer;box-shadow:inset 0 0 0 4px var(--start),0 10px 30px var(--shadow)}
+.ev.e{background:color-mix(in srgb,var(--end) 14%,var(--paper));color:var(--ink);box-shadow:inset 0 0 0 12px var(--end),0 10px 30px var(--shadow)}
+.duo.r{grid-template-columns:minmax(0,1fr) auto}
+.duo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1080px;position:relative;z-index:1}
+.duo>div:last-child{background:color-mix(in srgb,var(--canvas) 90%,transparent);border-radius:16px;padding:12px 4px}
+.duo h1{font-size:clamp(34px,4.8vw,56px)}
+.duo .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:50ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.chips.sm span{font-size:13px;padding:3px 11px;background:var(--soft);border-color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--flow);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.g{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* gateway */
+.gw{position:relative;width:clamp(250px,32vmin,340px);aspect-ratio:1;display:grid;place-items:center;z-index:1}
+.gw::before{content:"";position:absolute;inset:14.6%;background:color-mix(in srgb,var(--gate) 18%,var(--paper));border:4px solid var(--gate);transform:rotate(45deg);border-radius:14px;box-shadow:0 12px 30px var(--shadow)}
+.gw p{position:relative;margin:0;font:700 clamp(16px,2vmin,19px)/1.25 "Red Hat Display";color:var(--ink);text-align:center;max-width:14ch}
+
+/* task */
+.task{position:relative;z-index:1;width:min(100%,720px);background:color-mix(in srgb,var(--flow) 8%,var(--paper));border:3px solid var(--flow);border-radius:22px;padding:clamp(22px,3.4vw,40px);box-shadow:0 14px 34px var(--shadow)}
+.task .k,.sheet .k{display:block;font-size:13px;font-weight:700;color:var(--flow);margin-bottom:8px}
+.task h2{font-size:clamp(26px,3vw,36px)}
+.task p{color:var(--mute)}
+.tl{margin:18px 0 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.list{display:grid;gap:8px;margin-top:16px}
+/* one button pattern for both summaries: title + period, one line of context, and an arrow to where it goes */
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:12px;row-gap:3px;align-items:start;text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;box-shadow:0 1px 2px var(--shadow),0 3px 10px var(--shadow);transition:border-color .2s,box-shadow .2s,transform .2s}
+.pick:hover{border-color:var(--flow);box-shadow:0 2px 4px var(--shadow),0 10px 22px var(--shadow);transform:translateY(-1px)}
+.pick:active{transform:none;box-shadow:0 1px 2px var(--shadow)}
+.pick:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
+.pick .hd{grid-column:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}
+.pick b{font:700 15px/1.3 "Red Hat Display"}
+.pick i{font-style:normal;font-weight:700;font-size:12.5px;color:var(--flow);white-space:nowrap}
+.pick .sub{grid-column:1;font-size:13.5px;line-height:1.4;color:var(--mute)}
+.pick .go{grid-column:2;grid-row:1/span 2;align-self:center;display:grid;color:var(--flow)}
+.pick .go svg{width:18px;height:18px}
+.tl .pick .hd{flex-direction:column;align-items:flex-start;gap:1px} /* narrow tiles: the period always sits under the title */
+
+/* intermediate timer event: today */
+.ev.tm{--tb:color-mix(in srgb,var(--wait) 14%,var(--paper));background:var(--tb);color:var(--ink);box-shadow:inset 0 0 0 3px var(--wait),inset 0 0 0 9px var(--tb),inset 0 0 0 12px var(--wait),0 10px 30px var(--shadow);align-content:center;gap:4px}
+.ev.tm .clk{width:40%;height:auto;color:var(--wait)}
+.duo.today{grid-template-columns:minmax(0,1fr) auto}
+.duo.today .ev{order:2}
+.kk{display:block;font-size:13px;font-weight:700;color:var(--wait-ink);margin-bottom:8px}
+.doing{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.doing li{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--wait);border-radius:12px;padding:12px 16px;display:grid;gap:3px}
+.doing b{font:700 16px/1.3 "Red Hat Display"}
+.doing span{color:var(--mute);font-size:14.5px;line-height:1.45}
+
+/* data object */
+.obj{position:relative;z-index:1;width:min(100%,1000px);max-height:calc(100dvh - 202px);display:flex;filter:drop-shadow(0 0 .6px light-dark(#1c253366,#ffffff40)) drop-shadow(0 16px 30px var(--shadow))}
+.sheet{flex:1;overflow:auto;overscroll-behavior:contain;background:var(--paper);clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%);border-radius:6px;padding:clamp(22px,3.6vw,48px)}
+.sheet:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--flow)}
+.obj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--flow);border-radius:6px 0 0 6px;z-index:3;pointer-events:none} /* drawn above the sheet so sticky tabs cannot cover it */
+.fold{position:absolute;right:0;top:0;width:46px;height:46px;background:linear-gradient(225deg,transparent 50%,color-mix(in srgb,var(--flow) 30%,var(--paper)) 50%);border-bottom-left-radius:6px;pointer-events:none}
+.sheet h2{font-size:clamp(26px,3vw,38px);max-width:24ch}
+.sheet h3{font-size:clamp(20px,2vw,24px);margin-top:1.6em}
+.sheet .meta{color:var(--mute);font-weight:500;margin-bottom:18px}
+.sheet ul,.sheet ol{padding-left:20px;margin:0 0 1em}.sheet li{margin-bottom:6px}
+.sheet .lead{font-size:18px;max-width:64ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin:6px 0 22px;padding:16px 0;border-block:1px solid var(--line)}
+.figs b{display:block;font:700 clamp(28px,3.2vw,40px)/1 "Red Hat Display";color:var(--hl)}
+.figs span{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.tabs{position:sticky;top:calc(-1 * clamp(22px,3.6vw,48px));z-index:2;display:flex;flex-wrap:wrap;gap:6px;margin:0 calc(-1 * clamp(22px,3.6vw,48px)) 18px;padding:10px clamp(22px,3.6vw,48px);background:color-mix(in srgb,var(--paper) 94%,transparent);border-bottom:1px solid var(--line)}
+.tabs button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.part{padding-top:8px}
+.part>.k{margin-top:26px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.tri div{background:var(--soft);border-radius:12px;padding:16px}
+.tri h4{font-size:15px;color:var(--flow);margin-bottom:4px}
+.tri p{font-size:15px;margin:0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px;margin:0 0 18px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.qa{list-style:none;padding:0!important;display:grid;gap:8px}
+.qa li{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;margin:0!important}
+.qa b{display:block}.qa em{font-style:normal;color:var(--hl);font-weight:500}
+.shot{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#111;cursor:zoom-in;padding:0;width:100%}
+.shot img{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.spec{border:1px solid var(--line);border-radius:12px;padding:20px;font-size:15px}
+.spec .us{font-style:italic}
+.spec dl{display:grid;grid-template-columns:50px minmax(0,1fr);gap:6px 10px;margin:0 0 10px}
+.spec dt{font-weight:700;color:var(--flow)}.spec dd{margin:0}
+.spec h5{font:700 13px "Red Hat Text";color:var(--mute);margin:14px 0 6px}
+.wbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.wbs .c{background:var(--soft);border-radius:12px;padding:12px}
+.wbs h4{font-size:15px;margin:0 0 2px}.wbs small{display:block;font-size:12px;color:var(--mute);margin-bottom:6px}
+.wbs .ep{font-weight:700;font-size:13px;margin:8px 0 4px}
+.wbs ul{list-style:none;padding:0!important;margin:0!important;display:grid;gap:3px}
+.wbs li{font-size:13px;padding:3px 8px;border-radius:6px;background:var(--paper);margin:0!important}
+.wbs li::before{content:"✓ ";color:var(--hl);font-weight:700}
+.wbs li.add{background:color-mix(in srgb,var(--gate) 30%,var(--paper))}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--soft);border:1px solid var(--line)}
+.legend i.add{background:color-mix(in srgb,var(--gate) 30%,var(--paper))}
+.proto{display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:end;margin-top:12px}
+.ba.v{grid-template-columns:minmax(0,1fr);margin-top:0}.ba.v>i{justify-self:center}.ba.v>i::before{content:"↓"}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills b{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}.ba p.sl{font-size:12px;font-weight:700;color:var(--mute);margin:10px 0 6px}.ba p.sl:first-of-type{margin-top:0}.ba .now .pills b{border-color:color-mix(in srgb,var(--hl) 55%,transparent)}
+.cmp{display:grid;gap:12px;max-width:640px;margin-top:12px}
+.cmp .q{font-size:14px;font-weight:500;margin-bottom:3px}
+.cmp .r{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13px;color:var(--mute)}
+.cmp .t{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.cmp .t i{display:block;height:100%;background:var(--flow)}.cmp .t i.a{background:var(--start)}
+.cmp b{color:var(--ink);text-align:right}
+blockquote{margin:20px 0 0;padding:18px 22px;background:var(--soft);border-radius:12px;font:500 18px/1.5 "Red Hat Display"}
+blockquote cite{display:block;font:400 13px "Red Hat Text";color:var(--mute);margin-top:8px;font-style:normal}
+.take{background:color-mix(in srgb,var(--start) 12%,var(--paper));border-radius:12px;padding:16px 20px;margin-top:20px}
+.take p{margin:0}
+.dm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px}
+.dm .area{background:var(--soft);border-radius:12px;padding:14px;border-top:4px solid var(--flow)}
+.dm .a2{border-top-color:var(--start)}.dm .a3{border-top-color:var(--gate)}
+.dm h4{font-size:15px;margin:0 0 2px}.dm small{display:block;font-size:12px;color:var(--mute);margin-bottom:8px}
+.dm ul{list-style:none;padding:0!important;margin:0!important;display:grid;gap:4px}
+.dm li{background:var(--paper);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:700;margin:0!important}
+.dm li span{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.dm li.hub{box-shadow:inset 0 0 0 2px var(--flow)}
+.chain{display:flex;align-items:stretch;gap:6px;margin:8px 0 4px}
+.chain div{flex:1 1 0;min-width:0;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.chain b{display:block;font-size:14px;color:var(--ink)}
+.chain i{align-self:center;font-style:normal;color:var(--flow);font-weight:700}
+.chain i::before{content:"→"}
+.steps{padding-left:22px!important}.steps li{margin-bottom:10px}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:12px 0 18px}
+.ba>i{align-self:center;font-style:normal;color:var(--flow);font-weight:700;font-size:20px}
+.ba>i::before{content:"→"}
+.ba>div{background:var(--soft);border-radius:12px;padding:14px;min-width:0}
+.ba .now{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--hl) 55%,transparent)}
+.ba .tag{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:8px}
+.ba .now .tag{color:var(--hl)}
+.ba p{font-size:14px;margin:8px 0 0}
+.ba code{display:block;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+.ents{display:flex;flex-wrap:wrap;gap:6px}
+.ent{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+.ent.g{border-color:var(--hl);color:var(--hl)}
+pre.code,pre.tree{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--ink)}
+.two.orm{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+pre.code .c{color:var(--mute)}pre.code .s{color:var(--hl)}pre.code .kw{color:var(--flow);font-weight:700}
+.plain{list-style:none;padding:0!important;display:grid;gap:10px}.plain li{margin:0!important;font-size:15px}
+.callout{border-left:4px solid var(--gate);background:color-mix(in srgb,var(--gate) 14%,var(--paper));border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px;margin:14px 0}
+.vision{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:baseline;margin:16px 0 18px;border-left:4px solid var(--hl)}
+.vision dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--hl)}
+.vision dd{margin:0;font-size:17px;font-weight:500}
+.shots2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
+.shots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;margin:16px 0 8px}
+.api{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.api .c{background:var(--soft);border-radius:12px;padding:14px}
+.api h4{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.api h4 i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:var(--flow);color:#fff;font-size:12px}
+.api dl{margin:0;display:grid;gap:4px}
+.api dt{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.api dd{margin:0 0 4px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.api .then{font-size:13px;color:var(--hl);font-weight:500;margin:8px 0 0}
+.arch-v{display:none;max-width:360px;margin:0 auto}
+.tblw{overflow-x:auto;margin:10px 0 14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+svg .n1{fill:var(--flow)}svg .n2{fill:var(--start)}svg .n3{fill:#2e4a7a}svg .tw{fill:#fff}svg .tm{fill:#ffffffcc}svg .ln{stroke:var(--mute)}svg .lt{fill:var(--mute)}svg .ti{fill:var(--ink)}
+
+/* directional controls */
+.dp{position:fixed;z-index:8;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;line-height:1.25;min-height:40px;box-shadow:0 2px 10px var(--shadow);cursor:pointer;transition:opacity .3s,border-color .2s}
+.dp:hover{border-color:var(--flow)}
+.dp:focus-visible{outline:2px solid var(--flow);outline-offset:2px}
+.dp[hidden]{display:none}
+.dp i{display:grid;place-items:center;flex:none;color:var(--flow)}
+.dp i svg{width:18px;height:18px;display:block}
+.dp span{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dp .s{display:none}
+#d-up{top:72px;left:50%;transform:translateX(-50%)}
+#d-down{bottom:14px;left:50%;transform:translateX(-50%)}
+#d-left,#d-right{top:50%;transform:translateY(-50%);max-width:124px;border-radius:14px;padding:8px 10px;gap:6px}
+#d-left span,#d-right span{white-space:normal;font-size:13px;text-align:left}#d-right span{text-align:right}
+#d-right{flex-direction:row-reverse;text-align:right}
+#d-left{left:12px}#d-right{right:12px}
+.hint{position:fixed;left:16px;bottom:16px;z-index:5;font-size:12px;color:var(--mute)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#0b0f16f7;display:flex;flex-direction:column}
+.lb[hidden]{display:none}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;color:#fff;font-size:14px}
+.lb-bar button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #ffffff70;background:#1c2533;color:#fff;font-weight:700;cursor:pointer;flex:none}
+.lb-body{flex:1;overflow:auto;padding:0 20px 24px;display:flex;justify-content:center;align-items:flex-start}
+.lb-body img{max-width:100%;height:auto;cursor:zoom-in;border-radius:6px}
+.lb-body img.full{max-width:none;cursor:zoom-out}
+
+@media(max-width:1000px){.wbs{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.two.orm,.tri{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){pre.code,pre.tree{font-size:11.5px;padding:10px}.shots2,.shots3{grid-template-columns:minmax(0,1fr)}.vision{grid-template-columns:minmax(0,1fr);gap:2px}.vision dd{margin-bottom:8px}.arch-h{display:none}.arch-v{display:block}.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border-bottom:1px solid var(--line);padding:8px 0}.tbl td{border:0;padding:2px 0}.tbl td:first-child{white-space:normal}.tbl td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--mute)}.ba{grid-template-columns:minmax(0,1fr)}.ba>i{justify-self:center}.ba>i::before{content:"↓"}.dm{grid-template-columns:minmax(0,1fr)}.chain{flex-direction:column}.chain i{align-self:center}.chain i::before{content:"↓"}}
+@media(max-width:760px){
+ .path,.hint{display:none}
+ .st{padding:24px 12px}
+ .js .st{padding:70px 12px 84px}
+ .obj{max-height:calc(100dvh - 154px)}
+ .duo{grid-template-columns:minmax(0,1fr);justify-items:start;gap:18px}
+ .duo.r{grid-template-columns:minmax(0,1fr)}
+ .ev{width:110px;font-size:15px;padding:12px}
+ .ev.e{box-shadow:inset 0 0 0 8px var(--end)}
+ 
+ #dock.empty{display:none}
+ #dock{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:6px;padding:8px;background:color-mix(in srgb,var(--canvas) 92%,transparent);border-top:1px solid var(--line)}
+ .dp,#d-left,#d-right,#d-up,#d-down{position:static;transform:none;flex:1;flex-direction:row;width:auto;max-width:none;border-radius:12px;padding:8px 6px;gap:6px;font-size:13px;box-shadow:none;justify-content:center;min-width:0;min-height:42px;text-align:left}
+ #d-left span,#d-right span{white-space:nowrap}
+ .dp .l{display:none}.dp .s{display:inline}
+ .dp i svg{width:17px;height:17px}
+ .proto{grid-template-columns:minmax(0,1fr)}
+ .pick{padding:9px 10px;column-gap:6px}.pick b{font-size:13.5px}.pick i{font-size:12px}.pick .sub{font-size:12.5px}.pick .go svg{width:15px;height:15px}
+ .duo.today{grid-template-columns:minmax(0,1fr)}.duo.today .ev{order:0;justify-self:center}.duo.today>div:last-child{padding-left:26px}.doing{margin-top:12px;gap:8px}.doing li{padding:9px 12px}.doing b{font-size:15px}.doing span{font-size:13.5px}
+ .wbs{grid-template-columns:minmax(0,1fr)}
+}
+/* without JavaScript: no canvas, the sections are simply stacked and the page scrolls */
+html:not(.js) body{padding-top:60px;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.5px);background-size:26px 26px}
+html:not(.js) .grid,html:not(.js) #flows,html:not(.js) #dock,html:not(.js) .hint,html:not(.js) .path{display:none}
+html:not(.js) .st{padding-top:48px;padding-bottom:48px}
+html:not(.js) .obj{max-height:none}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <b>Gabriel Fogaça</b>
+  <nav class="path" id="path" aria-label="Diagram sections"></nav>
+  <a class="cv" href="cv/CV_Gabriel-Fogaca_BA-RE_EU_EN.pdf">CV (PDF)</a>
+</header>
+
+<main id="world">
+  <div class="grid" aria-hidden="true"></div>
+  <svg id="flows" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="7.8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker></defs><g id="fl"></g></svg>
+
+  <!-- ============ START EVENT ============ -->
+  <section class="st" data-id="start" data-x="0" data-y="0" tabindex="-1" aria-label="Start">
+    <div class="duo r">
+      <div>
+        <div class="chips"><span>EU citizen (Italian) · no visa sponsorship</span><span>Porto Alegre, Brazil</span></div>
+        <h1>Business Analyst / Requirements Engineer</h1>
+        <p class="lead">I turn ambiguous business needs into traceable, buildable requirements, and keep stakeholders and engineering teams aligned until the feature ships. This site is a process: follow the flow.</p>
+        <button class="btn" data-go="choice">Follow the flow →</button>
+      </div>
+      <button class="ev s" data-go="choice" aria-label="Start, continue to the choice">Start</button>
+    </div>
+  </section>
+
+  <!-- ============ GATEWAY ============ -->
+  <section class="st" data-id="choice" data-x="1" data-y="0" tabindex="-1" aria-label="Choice">
+    <div class="gw">
+      <p>Want to see my professional experience or my portfolio?</p>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE SUMMARY (up) ============ -->
+  <section class="st" data-id="experience" data-x="1" data-y="-1" tabindex="-1" aria-label="Work experience summary">
+    <div class="task">
+      <span class="k">Task · Work experience summary</span>
+      <h2>From data to requirements</h2>
+      <p>5+ years in tech, most of them at TK Elevator, a German-headquartered multinational in elevators and urban mobility. I started by automating processes and building dashboards, moved into data engineering, and now work between stakeholders and engineering teams as Business Analyst / Requirements Engineer.</p>
+      <div class="tl">
+        <button class="pick" data-go="tke-data"><span class="hd"><b>TK Elevator</b><i>2021–2024</i></span><span class="sub">Data Analyst</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></button>
+        <button class="pick" data-go="nelogica"><span class="hd"><b>Nelogica</b><i>2024</i></span><span class="sub">Data Engineer</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></button>
+        <button class="pick" data-go="tke-ba"><span class="hd"><b>TK Elevator</b><i>2024–now</i></span><span class="sub">Business Analyst / RE</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></button>
+      </div>
+      <p class="note" style="margin:10px 0 0">B.Sc. Software Engineering, PUCRS · Portuguese (native), English (C2), German and Italian (A1). Go up to open each role.</p>
+    </div>
+  </section>
+
+  <section class="st" data-id="tke-data" data-x="0" data-y="-2" tabindex="-1" aria-label="TK Elevator, Data Analyst">
+    <article class="obj"><div class="sheet" tabindex="0">
+      <span class="k">Data object · Experience 1 of 3</span>
+      <h2>Data Analyst, TK Elevator</h2>
+      <p class="meta">Guaíba, Brazil · Nov 2021 – Jul 2024 (intern from Jun 2021)</p>
+      <div class="figs"><div><b>~20 h</b><span>manual work saved per month</span></div><div><b>~150</b><span>users of my largest dashboard</span></div><div><b>4</b><span>recurring Power BI dashboards</span></div></div>
+      <ul>
+        <li>Analyzed processes and delivered ~8 Python and RPA automations across tax, engineering, production, sales and warehouse.</li>
+        <li>Built Power BI dashboards on SAP ECC data for purchasing, materials and production planning, and engineering.</li>
+        <li>Led the technical side of an SAP ECC project (MM, SD, PP) with an external consultancy, testing and validating changes before release.</li>
+        <li>Automated data extraction from SAP ECC and the web with Python, with scripts that emailed charts and insights to stakeholders.</li>
+        <li>Created training materials to drive adoption of new tools and processes.</li>
+      </ul>
+      <div class="chips sm"><span>Python</span><span>RPA</span><span>SAP ECC</span><span>Power BI</span><span>Power Query</span><span>Process analysis</span></div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <section class="st" data-id="nelogica" data-x="1" data-y="-2" tabindex="-1" aria-label="Nelogica, Data Engineer">
+    <article class="obj"><div class="sheet" tabindex="0">
+      <span class="k">Data object · Experience 2 of 3</span>
+      <h2>Data Engineer, Nelogica</h2>
+      <p class="meta">Porto Alegre, Brazil · Jul 2024 – Nov 2024 · Brazilian fintech that develops trading and market-data platforms</p>
+      <ul>
+        <li>Made data from the company's 3 main products available to the business team, translating analytical requirements into data models and Apache Airflow pipelines.</li>
+        <li>Added features to product applications by evolving their database schemas.</li>
+        <li>Gave business teams live visibility of key metrics with real-time dashboards.</li>
+      </ul>
+      <p class="take"><b>Why it matters for requirements work:</b> I know what it costs to build what a stakeholder asks for.</p>
+      <div class="chips sm" style="margin-top:18px"><span>Apache Airflow</span><span>SQL</span><span>Data modeling</span><span>Schema evolution</span></div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <section class="st" data-id="tke-ba" data-x="2" data-y="-2" tabindex="-1" aria-label="TK Elevator, Business Analyst / Requirements Engineer">
+    <article class="obj"><div class="sheet" tabindex="0">
+      <span class="k">Data object · Experience 3 of 3</span>
+      <h2>Business Analyst / Requirements Engineer, TK Elevator</h2>
+      <p class="meta">Guaíba, Brazil · Dec 2024 – present · Contract</p>
+      <div class="figs"><div><b>5</b><span>countries of stakeholders aligned</span></div><div><b>−67%</b><span>time per sprint ticket (~60 → ~20 min)</span></div></div>
+      <ul>
+        <li>Lead requirements elicitation and alignment with stakeholders in the US, Germany, Spain, South Korea and Brazil for a mobile app integrated with an embedded product.</li>
+        <li>Central point of contact between embedded, web and mobile teams, resolving integration blockers and clarifying business rules before they turn into rework.</li>
+        <li>Manage the backlog for multiple Scrum squads: writing, refining and estimating tickets, coordinating Sprint Planning.</li>
+        <li>Write user stories with acceptance criteria and QA test guides; model use cases, BPMN processes and UML flows; keep traceability in Jira and Confluence.</li>
+        <li>Built a version-controlled repository that standardizes AI-assisted ticket writing, replacing one oversized, error-prone prompt.</li>
+      </ul>
+      <p class="note">Product and client details are under NDA.</p>
+      <div class="chips sm"><span>Requirements elicitation</span><span>User stories</span><span>Acceptance criteria</span><span>BPMN</span><span>UML</span><span>Jira</span><span>Confluence</span><span>Scrum</span></div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <!-- ============ PORTFOLIO SUMMARY (down) ============ -->
+  <section class="st" data-id="portfolio" data-x="1" data-y="1" tabindex="-1" aria-label="Portfolio summary">
+    <div class="task">
+      <span class="k">Task · Portfolio summary</span>
+      <h2>Three client projects, three angles on requirements</h2>
+      <p>My day-to-day work is under NDA, so these case studies come from AGES, the software engineering agency of PUCRS: real external clients, Scrum teams, public wikis and repositories.</p>
+      <div class="list">
+        <button class="pick" data-go="nubo"><span class="hd"><b>Nubo Data Panel</b><i>2025</i></span><span class="sub">Elicitation and data modeling with the client's CEO/CTO</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button>
+        <button class="pick" data-go="tuteli"><span class="hd"><b>Tuteli</b><i>2025</i></span><span class="sub">Discovery, API contracts and architecture for an AI learning app</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button>
+        <button class="pick" data-go="wss"><span class="hd"><b>WSS Sguardo</b><i>2026</i></span><span class="sub">Discovery to delivery of an MVP, as de facto Product Owner</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUBO -->
+  <section class="st" data-id="nubo" data-x="0" data-y="2" tabindex="-1" aria-label="Nubo Data Panel case study">
+    <article class="obj"><div class="sheet" tabindex="0" id="nubo-sheet">
+      <span class="k">Data object · Case study 1 of 3 · Elicitation & data modeling</span>
+      <h2>Nubo Data Panel: a data model as the team's shared picture of the business</h2>
+      <p class="lead">Nubo sold geographic datasets through manual processes. The goal was a self-service platform where clients explore points of interest (POIs) on a map and subscribe to custom datasets, billed by POI volume: a new revenue channel. I elicited the business rules with the client's CEO/CTO and designed the database from scratch.</p>
+      <div class="figs"><div><b>14</b><span>tables in the final model</span></div><div><b>2</b><span>levels of permissions: user and account</span></div><div><b>5</b><span>months, Mar – Jul 2025</span></div></div>
+      <nav class="tabs" aria-label="Sections of this case study">
+        <button data-to="n-problem">Problem</button><button data-to="n-elicit">Elicitation</button><button data-to="n-model">Data model</button><button data-to="n-arch">Architecture</button><button data-to="n-results">Results</button>
+      </nav>
+
+      <div class="part" id="n-problem">
+        <span class="k">The problem</span>
+        <h3 style="margin-top:0">The business rules lived in the client's head</h3>
+        <p>Who supplies the data, who buys it and how it is priced: Nubo's CEO/CTO knew the answers, but nothing was written down. Without a shared model of the business, the team could not agree on what to build.</p>
+        <dl class="kv"><dt>Role</dt><dd>Backend & Database Developer</dd><dt>Stakeholder</dt><dd>Nubo's CEO/CTO</dd><dt>Team stack</dt><dd>Python, FastAPI, SQLAlchemy, PostgreSQL, Auth0, React, Docker, AWS</dd><dt>Links</dt><dd><a href="https://tools.ages.pucrs.br/painel-de-dados-nubo/wiki">Project wiki</a> · <a href="https://tools.ages.pucrs.br/painel-de-dados-nubo/nubo-back">Backend</a> · <a href="https://tools.ages.pucrs.br/painel-de-dados-nubo/frontend">Frontend</a></dd></dl>
+      </div>
+
+      <div class="part" id="n-elicit">
+        <span class="k">Step 1 · Elicitation</span>
+        <h3 style="margin-top:0">From the client's head to a model the whole team could read</h3>
+        <ol class="steps">
+          <li><b>A deep first conversation.</b> Nubo's CEO/CTO is a senior software engineer, so the first meeting went deep into how the business works. My database and requirements engineering courses helped me ask the right questions, and my work in data and requirements gave me the confidence to ask them.</li>
+          <li><b>An AI-assisted first draft.</b> I wrote a ChatGPT prompt with every business rule the client gave us and generated a first schema in dbdiagram.io. It saved hours, but it was far from the final result.</li>
+          <li><b>Refined with the team.</b> I reviewed it in meetings with the other second-level students. The model and the screen mockups then went to the student managers as the team's understanding of the business.</li>
+          <li><b>Kept up to date.</b> Through the sprints, I adjusted the model as new information and client feedback came in.</li>
+        </ol>
+        <h4 style="margin:22px 0 4px">When a requirement changed</h4>
+        <p>In Sprint 2 the CEO/CTO set a new rule: the login tables should hold authentication only. Company data such as the tax ID, legal name, trade name and contact phone had to move out. I created two new entities, one for each side of the marketplace, so each could follow its own lifecycle.</p>
+        <div class="ba">
+          <div class="was"><span class="tag">Before</span><div class="ents"><span class="ent">User</span><span class="ent">Account</span></div><p>Login and company data in the same tables.</p></div>
+          <i aria-hidden="true"></i>
+          <div class="now"><span class="tag">After</span><div class="ents"><span class="ent">User</span><span class="ent">Account</span></div><p style="margin:4px 0 10px">Login only.</p><div class="ents"><span class="ent g">DataProvider</span><span class="ent g">DataClient</span></div><p>Business data for who supplies data and who buys it.</p></div>
+        </div>
+        <h4 style="margin:22px 0 4px">The bridge to the client</h4>
+        <p>I became the team's main point of contact with the CEO/CTO. The client's requests went into the backlog after a discussion with the managers. Some changes met resistance inside the team; being closest to the client, I explained the value of each one and aligned expectations.</p>
+      </div>
+
+      <div class="part" id="n-model">
+        <span class="k">Step 2 · Data model</span>
+        <h3 style="margin-top:0">14 tables in three areas, with the account at the center</h3>
+        <p>Management used the model to understand the business itself, not only the database.</p>
+        <div class="dm">
+          <div class="area"><h4>Access</h4><small>Who logs in and what they may do</small><ul><li class="hub">Account<span>The organization. Every user, provider and client belongs to one.</span></li><li>AccountRole<span>The account's role on the platform</span></li><li>User<span>A person who logs in</span></li><li>UserRole<span>The user's role inside the account</span></li><li>UserDetails<span>Profile data, such as the picture</span></li></ul></div>
+          <div class="area a2"><h4>Data supply</h4><small>What is sold and where it comes from</small><ul><li>DataProvider<span>A company that supplies data</span></li><li>DataSource<span>Where the data is collected, with coordinates</span></li><li>Dataset<span>A provider's data, by category</span></li><li>DataProduct<span>What the client buys: location, description, price</span></li></ul></div>
+          <div class="area a3"><h4>Clients & billing</h4><small>Who buys and how it is charged</small><ul><li>DataClient<span>A client, with its identifying code</span></li><li>Subscription<span>An account's subscription to a product</span></li><li>Transaction<span>An account's transaction, and the user who created it</span></li><li>TransactionDetail<span>Each product in the purchase</span></li><li>Invoice<span>The total charged for a transaction</span></li></ul></div>
+        </div>
+        <h4 style="margin:22px 0 4px">From supplier to invoice</h4>
+        <div class="chain"><div><b>DataProvider</b>supplies the data</div><i aria-hidden="true"></i><div><b>Dataset</b>groups it by category</div><i aria-hidden="true"></i><div><b>DataProduct</b>puts a price and a place on it</div><i aria-hidden="true"></i><div><b>Subscription · Transaction</b>an account buys it</div><i aria-hidden="true"></i><div><b>Invoice</b>records the total</div></div>
+        <h4 style="margin:22px 0 6px">Decisions in the model</h4>
+        <ol>
+          <li><b>Login kept apart from the commercial roles,</b> after the requirement change above.</li>
+          <li><b>Permissions at two levels:</b> the user's role inside the account, and the account's role on the platform. Each is normal or admin.</li>
+          <li><b>Traceable billing:</b> every transaction lists its products, with the subscription used if there was one, and every invoice points back to its transaction.</li>
+          <li><b>No physical deletes:</b> an "active" flag switches records off, so the billing history stays intact.</li>
+        </ol>
+        <figure style="margin-top:18px"><button class="shot" data-zoom="assets/nubo/data-model.webp" style="background:#fbfbfb"><img src="assets/nubo/data-model.webp" alt="Full entity-relationship diagram of the Nubo database with 14 tables and their foreign keys" loading="lazy" width="1688" height="1374"></button><figcaption>The final model in dbdiagram.io. Click to enlarge.</figcaption></figure>
+      </div>
+
+      <div class="part" id="n-arch">
+        <span class="k">Step 3 · Architecture</span>
+        <h3 style="margin-top:0">From an API that worked to one the client could trust</h3>
+        <p>FastAPI and SQLAlchemy in Python, PostgreSQL, Auth0 for login, and Docker on AWS. In Sprint 3 the CTO's feedback was direct: the system worked, but it was far from a professional project. We restructured the backend around Domain-Driven Design.</p>
+        <p class="callout"><b>Beyond my role.</b> In AGES, architecture belongs to the third-level students. They relied on what I was learning in my Software Construction course at the time, so I drove the refactoring in pair programming with one of them. The commits are under my partner's name.</p>
+
+        <h4 style="margin:22px 0 6px">The ORM in one example</h4>
+        <div class="two orm">
+          <pre class="code"><span class="kw">class</span> Subscription(Base):
+    __tablename__ = <span class="s">'subscription'</span>
+
+    id = Column(String, primary_key=<span class="kw">True</span>)
+    account_id = Column(String, ForeignKey(<span class="s">'account.id'</span>))
+    data_product_id = Column(String, ForeignKey(<span class="s">'data_product.id'</span>))
+    start_date = Column(DateTime, nullable=<span class="kw">False</span>)
+    end_date = Column(DateTime, nullable=<span class="kw">True</span>)
+    is_active = Column(Boolean, default=<span class="kw">True</span>)
+
+    account = relationship(<span class="s">"Account"</span>)
+    data_product = relationship(<span class="s">"DataProduct"</span>)</pre>
+          <ul class="plain">
+            <li><b>One class, one table.</b> The code describes the subscription table, so nobody writes the SQL by hand.</li>
+            <li><b>Foreign keys</b> tie each subscription to an account and to a product.</li>
+            <li><b>Relationships</b> let the code read subscription.account directly.</li>
+            <li class="note">Trimmed from the project's model layer, which I wrote with the team.</li>
+          </ul>
+        </div>
+
+        <h4 style="margin:22px 0 6px">Folders, before and after</h4>
+        <div class="ba">
+          <div class="was"><span class="tag">Before</span><pre class="tree">nubo-back/
+├─ main.py
+├─ config/      database, DTOs
+├─ model/       a file per table
+├─ repository/  loose functions
+├─ service/     loose functions
+├─ routers/     API routes
+└─ tests/</pre><pre class="code" style="margin-top:8px"><span class="c"># repository/user_repository.py</span>
+<span class="kw">def</span> get_user_by_email(db, email):
+    <span class="kw">return</span> db.query(User).filter(...).first()</pre><p>No classes or interfaces: plain functions in files.</p></div>
+          <i aria-hidden="true"></i>
+          <div class="now"><span class="tag">After</span><pre class="tree">nubo-back/
+├─ main.py
+├─ config/
+│  └─ dependencies.py   wiring
+├─ domain/
+│  └─ user/             a business context
+│     ├─ user_controller.py
+│     ├─ user_service.py
+│     ├─ user_repository.py
+│     └─ impl/          implementations
+└─ ...                  next to migrate</pre><p>The user context moved first. Its three files are contracts (abstract classes), and the code that fulfills them lives in impl/.</p></div>
+        </div>
+
+        <h4 style="margin:22px 0 6px">Dependency injection in one example</h4>
+        <div class="two orm">
+          <pre class="code"><span class="c"># domain/user/user_repository.py: the contract</span>
+<span class="kw">class</span> IUserRepository(ABC):
+    @abstractmethod
+    <span class="kw">def</span> get_by_email(self, email): ...
+
+<span class="c"># domain/user/impl/user_service_impl.py</span>
+<span class="kw">class</span> UserService(IUserService):
+    <span class="kw">def</span> __init__(self, user_repo: IUserRepository):
+        self._user_repo = user_repo
+
+<span class="c"># config/dependencies.py: the wiring</span>
+repo = UserRepository(session)
+service = UserService(repo)</pre>
+          <ul class="plain">
+            <li><b>A contract, not a database.</b> The service only knows what a user repository must do, not how it talks to PostgreSQL.</li>
+            <li><b>The pieces come from outside.</b> One file builds the repository and hands it to the service.</li>
+            <li><b>Why it matters:</b> a test can hand the service a fake repository, and the database can change without touching the business rules.</li>
+            <li class="note">Trimmed from the refactoring commit, done in pair programming.</li>
+          </ul>
+        </div>
+
+        <h4 style="margin:22px 0 6px">Errors, before and after</h4>
+        <div class="ba">
+          <div class="was"><span class="tag">Before</span><code>Internal Server Error</code><p>Hard to diagnose, for the team and for anyone using the API.</p></div>
+          <i aria-hidden="true"></i>
+          <div class="now"><span class="tag">After</span><code>"A company with this tax ID (CNPJ) is already registered."</code><p>A standardized API handler for errors.</p></div>
+        </div>
+
+        <h4 style="margin:22px 0 6px">Also built</h4>
+        <ul>
+          <li>A first sketch of the user endpoints, with each task described in the code, as a guide for the first-semester developers. I also helped them with Git and with reading the API's Swagger docs.</li>
+          <li>An email service in the backend to notify Nubo's team of new sales and of prospects interested in the platform.</li>
+        </ul>
+      </div>
+
+      <div class="part" id="n-results">
+        <span class="k">Results</span>
+        <h3 style="margin-top:0">A shared model, and an API the client accepted</h3>
+        <div class="tri">
+          <div><h4>Shared understanding</h4><p>The data model became management's reference for how the business works.</p></div>
+          <div><h4>Quality</h4><p>After the CTO's feedback, the API moved from generic server errors to descriptive, standardized errors.</p></div>
+          <div><h4>Client relationship</h4><p>I was the team's main bridge to the CEO/CTO, turning requests into backlog items.</p></div>
+        </div>
+        <p class="take"><b>What I would do differently:</b> in the last sprint the client asked for filters on the list endpoints. I built them through every layer and allowed only safe fields as filters, but the branch was never merged: the frontend changes did not fit in the time left. Requirements like this belong in the first modeling sessions, not in the last sprint.</p>
+        <div class="chips sm" style="margin-top:16px"><span>Requirements elicitation</span><span>Data modeling</span><span>Stakeholder management</span><span>DDD</span><span>Python · FastAPI · PostgreSQL</span></div>
+      </div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <!-- TUTELI -->
+  <section class="st" data-id="tuteli" data-x="1" data-y="2" tabindex="-1" aria-label="Tuteli case study">
+    <article class="obj"><div class="sheet" tabindex="0" id="tuteli-sheet">
+      <span class="k">Data object · Case study 2 of 3 · Discovery & technical alignment</span>
+      <h2>Tuteli: from product vision to agreed API contracts for an AI learning app</h2>
+      <p class="lead">A mobile app that uses generative AI to turn school material (text, images, PDF, DOCX, slides) into simplified content for children and teenagers with cognitive difficulties: summaries, an AI-mediated chat, quizzes and flashcards. As backend tech lead, I facilitated the product discovery, defined the API contracts with the managers and designed the architecture.</p>
+      <div class="figs"><div><b>5</b><span>API contracts defined with the managers</span></div><div><b>5</b><span>cognitive difficulties the AI adapts to</span></div><div><b>2</b><span>first-semester developers coached to autonomy</span></div></div>
+      <nav class="tabs" aria-label="Sections of this case study">
+        <button data-to="t-problem">Problem</button><button data-to="t-vision">Vision</button><button data-to="t-team">Team & stack</button><button data-to="t-contracts">Contracts</button><button data-to="t-arch">Architecture</button><button data-to="t-results">Results</button>
+      </nav>
+
+      <div class="part" id="t-problem">
+        <span class="k">The problem</span>
+        <h3 style="margin-top:0">School material that doesn't fit how every child learns</h3>
+        <p>Adapted teaching material is hard to find for children and teenagers with different cognitive profiles. Standard school material rarely meets their needs, which hurts both learning and motivation.</p>
+        <dl class="kv"><dt>Role</dt><dd>Backend Tech Lead</dd><dt>When</dt><dd>Aug – Dec 2025, five sprints of about three weeks</dd><dt>Stakeholder</dt><dd>The client, a quality and continuous-improvement manager (private project via AGES, PUCRS)</dd><dt>Team stack</dt><dd>React Native (TypeScript), SQLite on the device, Python, Flask, Gemini API, AWS</dd><dt>Links</dt><dd><a href="https://tools.ages.pucrs.br/tuteli/tuteli/-/wikis/home">Project wiki</a> · <a href="https://tools.ages.pucrs.br/tuteli/tuteli">Repository</a></dd></dl>
+      </div>
+
+      <div class="part" id="t-vision">
+        <span class="k">Step 1 · Product vision</span>
+        <h3 style="margin-top:0">One sentence the whole team agreed on</h3>
+        <p>In Sprint 0 I facilitated a Lean Inception to turn that problem into a shared product vision and align expectations across the team.</p>
+        <dl class="vision">
+          <dt>For</dt><dd>children and teenagers with cognitive difficulties</dd>
+          <dt>Whose problem is</dt><dd>a lack of teaching resources focused on accessibility</dd>
+          <dt>We need</dt><dd>an AI-powered adapter of teaching resources</dd>
+          <dt>That</dt><dd>provides adapted teaching material</dd>
+          <dt>Unlike</dt><dd>Duolingo</dd>
+          <dt>Our product</dt><dd>integrates generative AI</dd>
+        </dl>
+        <div class="two">
+          <figure><button class="shot" data-zoom="assets/tuteli/vision-board.webp"><img src="assets/tuteli/vision-board.webp" alt="Whiteboard with the product vision statement written in Portuguese" loading="lazy" width="920" height="290"></button><figcaption>The product vision as written on the board, in Portuguese. Click to enlarge.</figcaption></figure>
+          <div>
+            <h4 style="margin:0 0 6px">Scope</h4>
+            <ul class="plain">
+              <li><b>In:</b> upload school material and get it back simplified, a chat where the AI asks questions and explains, quizzes and flashcards, and subjects organized in folders.</li>
+              <li><b>Out of the first scope:</b> login and access to external content.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="part" id="t-team">
+        <span class="k">Step 2 · Team and stack</span>
+        <h3 style="margin-top:0">I mapped what the team knew before choosing the stack</h3>
+        <p>Before any technical decision, I mapped each member's experience so responsibilities could be split in a balanced way. On the board, the team listed the languages they knew by student level, the frameworks they knew for backend, mobile and web, and whether they preferred backend, frontend or both.</p>
+        <div class="shots2">
+          <figure><button class="shot" data-zoom="assets/tuteli/skills-board.webp"><img src="assets/tuteli/skills-board.webp" alt="Whiteboard listing programming languages known at each student level, with tally marks" loading="lazy" width="660" height="360"></button><figcaption>Languages by student level, with experience from little to a lot.</figcaption></figure>
+          <figure><button class="shot" data-zoom="assets/tuteli/stack-board.webp" style="max-height:300px"><img src="assets/tuteli/stack-board.webp" alt="Whiteboard with tallies for backend, mobile and web frameworks, and preferences for backend, frontend or both" loading="lazy" width="1000" height="1219"></button><figcaption>Frameworks, and preferred side of the stack. Click to see the whole board.</figcaption></figure>
+        </div>
+        <h4 style="margin:22px 0 6px">The stack decision</h4>
+        <div class="tblw"><table class="tbl">
+          <thead><tr><th>Layer</th><th>Most marks on the board</th><th>Decision</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Mobile</td><td data-l="Most marks">React Native (10)</td><td data-l="Decision">React Native, TypeScript</td><td data-l="Why">The clear favorite on the board.</td></tr>
+            <tr><td>Backend</td><td data-l="Most marks">Nest (4)</td><td data-l="Decision">Python, Flask</td><td data-l="Why">Python's ecosystem for generative AI, a light framework that is quick to learn, and easy deployment to AWS Lambda.</td></tr>
+          </tbody>
+        </table></div>
+        <p>I started the stack discussion with the other third-level students, then built the backend boilerplate so that newcomers to the stack had a guide from Sprint 1.</p>
+        <h4 style="margin:22px 0 6px">Growing the team</h4>
+        <ol class="steps">
+          <li><b>Sprint 1:</b> two hands-on learning sessions for the first-semester developers. I built parts of the project live while explaining the concepts, tools and decisions.</li>
+          <li><b>Sprint 2:</b> new sessions on the whole backend (request flow, layers and the AI integration) to prepare them to build the quizzes and flashcards.</li>
+          <li><b>Sprint 3:</b> two of them, with no previous experience in the stack, built those features on their own.</li>
+          <li><b>Sprint 4:</b> I paired with a developer who had drifted from the project to build the first layer of backend unit tests, explaining mocks and good practices.</li>
+        </ol>
+      </div>
+
+      <div class="part" id="t-contracts">
+        <span class="k">Step 3 · API contracts</span>
+        <h3 style="margin-top:0">Five contracts agreed on the whiteboard</h3>
+        <p>In Sprint 2, with the student managers and another third-level student, I defined the contracts for every remaining feature: what each endpoint receives, what it returns and what the app does next. It cut ambiguity between mobile and backend for the rest of the project.</p>
+        <div class="api">
+          <div class="c"><h4><i>1</i>Register the profile</h4><dl><dt>Sends</dt><dd>name, age, difficulties[], preference</dd><dt>Returns</dt><dd>userId</dd></dl><p class="then">The profile is saved on the device.</p></div>
+          <div class="c"><h4><i>2</i>Upload material</h4><dl><dt>Sends</dt><dd>files[], userId</dd><dt>Returns</dt><dd>responseText: the AI's adapted summary</dd></dl><p class="then">A chat opens with the summary as its first message.</p></div>
+          <div class="c"><h4><i>3</i>Send a message</h4><dl><dt>Sends</dt><dd>message, userId, context[]: the first AI message + the last 4</dd><dt>Returns</dt><dd>responseText</dd></dl><p class="then">Message and answer are saved on the device.</p></div>
+          <div class="c"><h4><i>4</i>Flashcards</h4><dl><dt>Sends</dt><dd>context[], userId</dd><dt>Returns</dt><dd>[ { question, answer } ]</dd></dl></div>
+          <div class="c"><h4><i>5</i>Quiz</h4><dl><dt>Sends</dt><dd>context[], userId</dd><dt>Returns</dt><dd>[ { question, correctAnswer, wrongAnswer1–3, explanation } ]</dd></dl></div>
+        </div>
+        <h4 style="margin:22px 0 6px">Decisions inside the contracts</h4>
+        <ol>
+          <li><b>A short memory for the AI.</b> Each request carries the AI's first message, the summary of the material, plus the last four, so answers stay tied to the uploaded material without resending the whole chat.</li>
+          <li><b>Data on the phone.</b> Login was out of the first scope, and the profile, chats and answers are stored on the device.</li>
+          <li><b>Quizzes that teach.</b> Every question comes with three wrong answers and an explanation.</li>
+        </ol>
+        <div class="shots3">
+          <figure><button class="shot" data-zoom="assets/tuteli/contracts-1.webp"><img src="assets/tuteli/contracts-1.webp" alt="Whiteboard with the register and upload contracts" loading="lazy" width="622" height="835"></button><figcaption>Register and upload</figcaption></figure>
+          <figure><button class="shot" data-zoom="assets/tuteli/contracts-2.webp"><img src="assets/tuteli/contracts-2.webp" alt="Whiteboard with the send message contract" loading="lazy" width="685" height="800"></button><figcaption>Send a message</figcaption></figure>
+          <figure><button class="shot" data-zoom="assets/tuteli/contracts-3.webp"><img src="assets/tuteli/contracts-3.webp" alt="Whiteboard with the flashcard and quiz contracts" loading="lazy" width="960" height="660"></button><figcaption>Flashcards and quiz</figcaption></figure>
+        </div>
+        <p class="note">The boards as we left them. In the code, the AI endpoints became POST routes and the profile is sent along with the chat requests.</p>
+        <h4 style="margin:22px 0 6px">How a profile changes the AI's answer</h4>
+        <p>In the final product, each difficulty selected in the profile adds an explicit instruction to the AI's prompt. The learning preference (visual, auditory, reading or hands-on) adds another.</p>
+        <div class="tblw"><table class="tbl">
+          <thead><tr><th>Difficulty</th><th>Instruction to the AI, summarized</th></tr></thead>
+          <tbody>
+            <tr><td>Dyslexia</td><td>Short, direct sentences; lists instead of long blocks; highlighted keywords.</td></tr>
+            <tr><td>ADHD</td><td>Concise, focused answers with subtitles, practical examples and suggested short breaks.</td></tr>
+            <tr><td>Dyscalculia</td><td>Numbers shown clearly and visually, with concrete analogies; complex calculations simplified.</td></tr>
+            <tr><td>Autism spectrum</td><td>Clear, literal answers without sarcasm or complex figures of speech, in a predictable structure.</td></tr>
+            <tr><td>Concentration</td><td>Small chunks, guiding questions, frequent summaries and checkpoints.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="part" id="t-arch">
+        <span class="k">Step 4 · Architecture</span>
+        <h3 style="margin-top:0">An architecture simple enough for newcomers</h3>
+        <p>My goal was an architecture that members at every level could understand and contribute to without big barriers.</p>
+        <figure>
+          <svg class="arch-h" viewBox="0 0 640 244" font-family="Red Hat Text, sans-serif" font-size="13" role="img" aria-label="Simplified Tuteli architecture: mobile app, API Gateway, Flask API on AWS Lambda, Gemini API, deploy with Serverless Framework and a GitLab runner on AWS EC2">
+            <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="lt" d="M0 0L10 5L0 10z"/></marker></defs>
+            <g class="ln" stroke-width="2" fill="none" marker-end="url(#a3)"><path d="M150 87h32"/><path d="M298 87h32"/><path d="M474 87h32"/><path d="M404 186v-58"/></g>
+            <rect class="n1" x="10" y="50" width="140" height="74" rx="8"/><text class="tw" x="80" y="80" font-weight="700" text-anchor="middle">Mobile app</text><text class="tm" x="80" y="98" text-anchor="middle" font-size="12">React Native</text><text class="tm" x="80" y="114" text-anchor="middle" font-size="12">data on the device</text>
+            <rect class="n3" x="186" y="62" width="112" height="50" rx="8"/><text class="tw" x="242" y="92" font-weight="700" text-anchor="middle">API Gateway</text>
+            <rect class="n2" x="334" y="50" width="140" height="74" rx="8"/><text class="tw" x="404" y="82" font-weight="700" text-anchor="middle">Flask API</text><text class="tw" x="404" y="102" text-anchor="middle">on AWS Lambda</text>
+            <rect class="n3" x="510" y="50" width="120" height="74" rx="8"/><text class="tw" x="570" y="80" font-weight="700" text-anchor="middle">Gemini API</text><text class="tm" x="570" y="98" text-anchor="middle" font-size="12">summaries, chat,</text><text class="tm" x="570" y="114" text-anchor="middle" font-size="12">quiz, flashcards</text>
+            <rect x="324" y="186" width="160" height="46" rx="8" fill="none" class="ln" stroke-width="1.5"/><text class="ti" x="404" y="206" text-anchor="middle" font-weight="700">Serverless Framework</text><text class="lt" x="404" y="223" text-anchor="middle" font-size="12">deploy</text>
+            <rect x="510" y="186" width="120" height="46" rx="8" fill="none" class="ln" stroke-width="1.5" stroke-dasharray="5 4"/><text class="ti" x="570" y="206" text-anchor="middle" font-weight="700">GitLab runner</text><text class="lt" x="570" y="223" text-anchor="middle" font-size="12">on AWS EC2 · CI</text>
+          </svg>
+          <svg class="arch-v" viewBox="0 0 320 410" font-family="Red Hat Text, sans-serif" font-size="13" role="img" aria-label="Simplified Tuteli architecture: mobile app, API Gateway, Flask API on AWS Lambda, Gemini API, deploy with Serverless Framework and a GitLab runner on AWS EC2">
+            <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="lt" d="M0 0L10 5L0 10z"/></marker></defs>
+            <g class="ln" stroke-width="2" fill="none" marker-end="url(#a4)"><path d="M160 70v24"/><path d="M160 142v24"/><path d="M160 230v24"/><path d="M30 350V200h26"/></g>
+            <rect class="n1" x="60" y="10" width="200" height="60" rx="8"/><text class="tw" x="160" y="36" font-weight="700" text-anchor="middle">Mobile app</text><text class="tm" x="160" y="56" text-anchor="middle" font-size="12">React Native · data on the device</text>
+            <rect class="n3" x="60" y="98" width="200" height="44" rx="8"/><text class="tw" x="160" y="125" font-weight="700" text-anchor="middle">API Gateway</text>
+            <rect class="n2" x="60" y="170" width="200" height="60" rx="8"/><text class="tw" x="160" y="196" font-weight="700" text-anchor="middle">Flask API</text><text class="tw" x="160" y="216" text-anchor="middle">on AWS Lambda</text>
+            <rect class="n3" x="60" y="258" width="200" height="60" rx="8"/><text class="tw" x="160" y="284" font-weight="700" text-anchor="middle">Gemini API</text><text class="tm" x="160" y="304" text-anchor="middle" font-size="12">summaries, chat, quiz, flashcards</text>
+            <rect x="10" y="350" width="145" height="50" rx="8" fill="none" class="ln" stroke-width="1.5"/><text class="ti" x="82" y="371" text-anchor="middle" font-weight="700" font-size="12">Serverless Framework</text><text class="lt" x="82" y="389" text-anchor="middle" font-size="12">deploy</text>
+            <rect x="165" y="350" width="145" height="50" rx="8" fill="none" class="ln" stroke-width="1.5" stroke-dasharray="5 4"/><text class="ti" x="237" y="371" text-anchor="middle" font-weight="700" font-size="12">GitLab runner</text><text class="lt" x="237" y="389" text-anchor="middle" font-size="12">on AWS EC2 · CI</text>
+          </svg>
+          <figcaption>The architecture I designed. Simplified and redrawn.</figcaption>
+        </figure>
+        <ul style="margin-top:16px">
+          <li><b>Repository and conventions:</b> the backend boilerplate, a monorepo for app and server, and a contribution guide that names every branch after its user story (feat/US_XX).</li>
+          <li><b>AI integration:</b> the chat with Gemini, and the upload route that receives the files and prepares them for the AI's first message.</li>
+          <li><b>Cloud:</b> I designed the AWS architecture, set the Lambda and S3 permissions and configured the deploy with the Serverless Framework. I removed Terraform files that no longer fit once we decided against AWS RDS because of its cost.</li>
+          <li><b>CI:</b> I set up an AWS EC2 instance as the GitLab runner and worked on the monorepo's CI/CD pipelines.</li>
+          <li><b>Documentation:</b> the backend architecture, the request flows and how the AI's answers are generated.</li>
+        </ul>
+      </div>
+
+      <div class="part" id="t-results">
+        <span class="k">Results</span>
+        <h3 style="margin-top:0">A shared vision, clear contracts and a team that grew</h3>
+        <div class="tri">
+          <div><h4>Alignment</h4><p>One product vision from Sprint 0, and documented inputs and outputs for every remaining feature.</p></div>
+          <div><h4>Team growth</h4><p>Two first-semester developers new to the stack built the quizzes and flashcards on their own.</p></div>
+          <div><h4>Foundation</h4><p>A documented backend, deployed serverless on AWS Lambda.</p></div>
+        </div>
+        <p class="take"><b>What I would do differently:</b> near the end, an AWS policy blocked our deploy because the backend was hosted in a region the AGES account did not allow. Constraints like this are requirements too. Today I would confirm them with the platform owners before designing the architecture.<br><br>I also took on the CI/CD for both repositories, backend and frontend. That was a mistake: I had little frontend background to build the frontend pipeline. Today I would leave each pipeline with the people who know that stack.</p>
+        <div class="chips sm" style="margin-top:16px"><span>Lean Inception</span><span>Product vision</span><span>API contracts</span><span>Generative AI</span><span>Mentoring</span><span>Python · Flask · AWS Lambda</span></div>
+      </div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <!-- WSS: full page inside the data object -->
+  <section class="st" data-id="wss" data-x="2" data-y="2" tabindex="-1" aria-label="WSS Sguardo case study">
+    <article class="obj"><div class="sheet" tabindex="0" id="wss-sheet">
+      <span class="k">Data object · Case study 3 of 3 · Product & delivery</span>
+      <h2>WSS Sguardo: turning a manual security consultancy process into a product in four sprints</h2>
+      <p class="lead">WSS Security, a Brazilian cybersecurity consultancy, ran its maturity assessments by hand and in a decentralized way. As one of four project managers, and in practice the team's Product Owner, I led discovery, scoped the MVP and kept 14 developers building the right thing.</p>
+      <div class="figs"><div><b>18</b><span>people: 14 developers, 4 managers</span></div><div><b>4</b><span>sprints, Mar – Jun 2026</span></div><div><b>33/33</b><span>work packages delivered</span></div><div><b>5/5</b><span>client rating at the final sprint</span></div></div>
+      <nav class="tabs" aria-label="Sections of this case study">
+        <button data-to="w-problem">Problem</button><button data-to="w-discovery">Discovery</button><button data-to="w-scope">Scope</button><button data-to="w-specs">User stories</button><button data-to="w-proto">Prototype</button><button data-to="w-delivery">Delivery</button><button data-to="w-results">Results</button>
+      </nav>
+
+      <div class="part" id="w-problem">
+        <span class="k">The problem</span>
+        <h3 style="margin-top:0">No traceability from evidence to risk</h3>
+        <p>A WSS assessment moves through three stages inside each client project: consultants collect documents and interview notes, turn them into technical findings, and rate the findings as risks. The final report has to show the client the value of the work. Without a system, the links between assets, documents, findings and risks lived in people's heads and files, and every report was assembled by hand.</p>
+        <dl class="kv"><dt>Role</dt><dd>Project Manager (one of 4), de facto Product Owner</dd><dt>Stakeholders</dt><dd>WSS Security's CEO and a Senior Consultant</dd><dt>My focus</dt><dd>Business rules, scope, backlog, prototypes, squad structure, generative-AI feature</dd><dt>Team stack</dt><dd>Spring Boot, React (TypeScript), PostgreSQL, Docker, AWS, Terraform</dd><dt>Links</dt><dd><a href="https://tools.ages.pucrs.br/wss-sguardo/wsssguardo-wiki">Project wiki</a> · <a href="https://tools.ages.pucrs.br/wss-sguardo/wsssguardo">Repository</a></dd></dl>
+      </div>
+
+      <div class="part" id="w-discovery">
+        <span class="k">Step 1 · Discovery</span>
+        <h3 style="margin-top:0">I wrote the use case first, then listed what it didn't answer</h3>
+        <p>At the start of the project I drafted the consultant's end-to-end use case and a board of open questions. Each question went to the stakeholders; the answers (green notes) became business rules.</p>
+        <div class="two">
+          <figure><button class="shot" data-zoom="assets/wss/discovery.webp"><img src="assets/wss/discovery.webp" alt="Discovery board: the consultant's use case on the left, open questions on pink notes and client answers on green notes" loading="lazy" width="2400" height="1413"></button><figcaption>Board in Portuguese, as used with the client. Click to enlarge.</figcaption></figure>
+          <ul class="qa">
+            <li><b>Who uses the system?</b><em>Only consultants; a manager assigns projects to them.</em></li>
+            <li><b>What does closing a project mean?</b>Can other consultants still see it? Can it be edited?</li>
+            <li><b>How is a risk classified?</b>Probability × impact, or more? Findings rated high, medium or low.</li>
+            <li><b>Must users navigate risk → finding → document?</b>The traceability question behind the product.</li>
+            <li><b>What is "smart data" for the client?</b>Stage duration, documents collected, findings per stage, risks by type, a timeline.</li>
+            <li><b>Where does AI fit?</b><em>An LLM only to summarize the risks found.</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="part" id="w-scope">
+        <span class="k">Step 2 · Scope</span>
+        <h3 style="margin-top:0">A sprint-by-sprint breakdown the client could sign off</h3>
+        <p>The management team mapped screens and flows, grouped them into epics and laid the work out across four sprints. Sprint 0 was reserved for scope and mockups; Sprint 4 was left partly open on purpose, as a buffer.</p>
+        <div class="wbs" id="wbs"></div>
+        <div class="legend"><span><i></i>Planned at the start</span><span><i class="add"></i>Added during the project</span><span>✓ Delivered</span></div>
+        <figure style="margin-top:18px"><button class="shot" data-zoom="assets/wss/initial-mapping.webp"><img src="assets/wss/initial-mapping.webp" alt="Initial story map grouping screens into four delivery blocks" loading="lazy" width="2600" height="657"></button><figcaption>Initial story mapping (team board, in Portuguese). Click to enlarge.</figcaption></figure>
+      </div>
+
+      <div class="part" id="w-specs">
+        <span class="k">Step 3 · User stories</span>
+        <h3 style="margin-top:0">Every story carried business rules and testable acceptance criteria</h3>
+        <p>Stories were written from the consultant's point of view, with business rules and testable acceptance criteria, so the squads had a clear basis to plan the backend and frontend work.</p>
+        <div class="two">
+          <div class="spec">
+            <b>US01 · View project dashboard</b>
+            <p class="us">"As a WSS consultant, I want a central dashboard with all my assessment projects, so that I can follow progress and deadlines and prioritize my daily work."</p>
+            <h5>Business rules</h5>
+            <dl><dt>BR01</dt><dd>List only projects the logged-in user is assigned to, or the organization's public projects.</dd><dt>BR02</dt><dd>Each project shows its name, client identifier, current status and progress.</dd><dt>BR03</dt><dd>Projects with an end date that is close or past are visually highlighted.</dd><dt>BR04</dt><dd>Default order: in progress, then planned, then finished.</dd></dl>
+            <h5>Acceptance criteria</h5>
+            <dl><dt>AC01</dt><dd><b>Given</b> the consultant opens the system, <b>when</b> the home page loads, <b>then</b> they see each assessment's key information.</dd><dt>AC02</dt><dd><b>Given</b> many projects, <b>when</b> they type in the search field, <b>then</b> the list filters in real time by project name or client codename.</dd><dt>AC03</dt><dd><b>Given</b> they want to focus on critical work, <b>when</b> they select "In progress", <b>then</b> only projects with that status remain.</dd></dl>
+            <p class="note" style="margin:0">Translated from the original Portuguese.</p>
+          </div>
+          <div>
+            <figure><button class="shot" data-zoom="assets/wss/sprint1-stories.webp"><img src="assets/wss/sprint1-stories.webp" alt="Sprint 1 area of the board: user stories, specification and wireframes" loading="lazy" width="1696" height="1488"></button><figcaption>Sprint 1 on the team board: stories, specifications and wireframes.</figcaption></figure>
+            <p style="margin-top:12px"><button class="btn g" data-zoom="assets/wss/sprint-board.webp">Open the full sprint board</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="part" id="w-proto">
+        <span class="k">Step 4 · Prototype</span>
+        <h3 style="margin-top:0">From a wireframe to a validated screen before a line of code</h3>
+        <p>I sketched low-fidelity wireframes, generated a first visual proposal with Figma Make, then reviewed and reworked it by hand before taking it to the client. The Sprint 1 redesign was approved with only minor corrections.</p>
+        <div class="proto">
+          <figure><button class="shot" data-zoom="assets/wss/proto-lofi.webp"><img src="assets/wss/proto-lofi.webp" alt="Low-fidelity wireframe" loading="lazy" width="364" height="360"></button><figcaption>1 · Low fidelity</figcaption></figure>
+          <figure><button class="shot" data-zoom="assets/wss/proto-figma-make.webp"><img src="assets/wss/proto-figma-make.webp" alt="First visual suggestion generated with Figma Make" loading="lazy" width="1600" height="1032"></button><figcaption>2 · Figma Make suggestion</figcaption></figure>
+          <figure><button class="shot" data-zoom="assets/wss/proto-final.webp"><img src="assets/wss/proto-final.webp" alt="Final dashboard after human review: overview cards and a project table" loading="lazy" width="1800" height="1336"></button><figcaption>3 · After human review, validated (sample data)</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="part" id="w-delivery">
+        <span class="k">Step 5 · Delivery</span>
+        <h3 style="margin-top:0">Changing the team structure when the work said so</h3>
+        <div class="two">
+          <div>
+            <p>Sprint 2 started with three squads in parallel, one each on findings, risks, and company and project management. I noticed the workload was unbalanced and led the move to two squads. From then on I worked across both as de facto Product Owner, translating the more complex business rules into implementation decisions.</p>
+            <p>I also owned the generative-AI feature end to end: I wrote and validated the prompts and specified how AI suggestions for risks and the report summary appear on screen and behave in the backend.</p>
+            <p>The developers shipped with CI/CD, observability and 95% unit-test coverage.</p>
+          </div>
+          <div class="ba v" aria-label="Team structure before and after the change">
+            <div><span class="tag">Sprints 1–2 · 3 squads</span><div class="pills"><b>Findings</b><b>Risks</b><b>Companies &amp; projects</b></div><p>In Sprint 2 the workload proved unbalanced between squads.</p></div>
+            <i></i>
+            <div class="now"><span class="tag">Sprints 3–4 · 2 squads</span><p class="sl">Sprint 3</p><div class="pills"><b>Login</b><b>Report</b></div><p class="sl">Sprint 4</p><div class="pills"><b>Export &amp; delete + refinement and bug fixing</b><b>AI integration + report customization</b></div><p>I worked across both as de facto Product Owner. Sprint 4 kept a buffer for late additions.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="part" id="w-results">
+        <span class="k">Results</span>
+        <h3 style="margin-top:0">Everything planned was delivered, and the client's ratings went up</h3>
+        <p>All 33 work packages were delivered, including 5 added during the project; the Sprint 4 buffer absorbed them. The client answered the same survey (1 to 5) after Sprint 1 and Sprint 4. The weakest score at the start was how well decisions were explained; by the end, every answer was a 5.</p>
+        <div class="cmp" id="cmp"></div>
+        <p class="note" style="margin-top:8px">Average score. Sprint 1: 2 respondents. Sprint 4: 1 respondent. "Evolution during the project" was asked only in Sprint 4.</p>
+        <blockquote>"The application is functional and follows a logical flow within WSS's work process, besides looking very good visually."<cite>Client, final survey (translated from Portuguese)</cite></blockquote>
+        <p class="take"><b>What I would do differently:</b> in Sprint 0 I suggested that the four project managers do all the prototyping, and we did not design every screen up front. In Sprint 2, late prototypes blocked the frontend and the backlog was not ready in time. Catching up during execution cost far more than preparing at the start. Today I would share the design work with developers who already knew Figma and keep the backlog at least one sprint ahead.<br><br>On the AI feature, I tied the implementation tickets to prompts and to a provider the client had not chosen yet, so the feature needed an extra week after the handover to the client. Today I would write those tickets independent of the provider and spread the work across more people.</p>
+        <div class="chips sm" style="margin-top:16px"><span>Requirements elicitation</span><span>Use cases</span><span>User stories</span><span>Acceptance criteria</span><span>Story mapping</span><span>WBS</span><span>Figma</span><span>Scrum</span><span>Generative AI</span></div>
+        <p class="note">University client project; the wiki and repository are public. Sample data in screenshots is fictitious.</p>
+      </div>
+    </div><span class="fold"></span></article>
+  </section>
+
+  <!-- ============ INTERMEDIATE TIMER EVENT: TODAY ============ -->
+  <section class="st" data-id="now" data-x="2" data-y="0" tabindex="-1" aria-label="Today: what I'm working on now">
+    <div class="duo today">
+      <div class="ev tm" aria-hidden="true"><svg class="clk" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M20 4.5v3M20 32.5v3M4.5 20h3M32.5 20h3"/><path d="M20 11v9l6.5 4"/></svg><span>Today</span></div>
+      <div>
+        <span class="kk">Intermediate timer event · Today</span>
+        <h2 style="font-size:clamp(28px,3.4vw,42px)">What I'm working on now</h2>
+        <p class="lead" style="margin:0">Alongside my role as Business Analyst / Requirements Engineer at TK Elevator:</p>
+        <ul class="doing">
+          <li><b>Preparing for IREB CPRE Foundation Level</b><span>The Certified Professional for Requirements Engineering, to put an international standard behind my day-to-day work.</span></li>
+          <li><b>Learning German</b><span>A1 today, studying alongside work.</span></li>
+          <li><b>Security requirements for AI-generated code</b><span>As more code is written by AI, I'm learning to turn security needs into requirements that reviews and tests can check.</span></li>
+        </ul>
+        <p class="note" style="margin:12px 0 0">Last updated: December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ END EVENT ============ -->
+  <section class="st" data-id="goal" data-x="3" data-y="0" tabindex="-1" aria-label="Where I want to go">
+    <div class="duo">
+      <div class="ev e">Where I want to go</div>
+      <div>
+        <h2 style="font-size:clamp(28px,3.4vw,42px)">Business Analyst or Requirements Engineer, in the EU</h2>
+        <ul style="padding-left:20px;margin:0 0 18px">
+          <li>Roles: Business Analyst, Requirements Engineer, IT Business Analyst, Product Owner.</li>
+          <li>Anywhere in the EU, hybrid; free to work without sponsorship as an Italian citizen.</li>
+          <li>Also open to roles in Brazil.</li>
+        </ul>
+        <div class="row">
+          <a class="btn" href="mailto:gabriel.fogaca5@hotmail.com">gabriel.fogaca5@hotmail.com</a>
+          <a class="btn g" href="https://www.linkedin.com/in/gfogaca">LinkedIn</a>
+          <a class="btn g" href="cv/CV_Gabriel-Fogaca_BA-RE_EU_EN.pdf">CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="dock">
+  <button class="dp" id="d-left" data-dir="left" hidden><i aria-hidden="true"></i><span class="l"></span><span class="s"></span></button>
+  <button class="dp" id="d-up" data-dir="up" hidden><i aria-hidden="true"></i><span class="l"></span><span class="s"></span></button>
+  <button class="dp" id="d-down" data-dir="down" hidden><i aria-hidden="true"></i><span class="l"></span><span class="s"></span></button>
+  <button class="dp" id="d-right" data-dir="right" hidden><i aria-hidden="true"></i><span class="l"></span><span class="s"></span></button>
+</div>
+<div class="hint">Arrow keys work too</div>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <div class="lb-bar"><span id="lb-cap"></span><button id="lb-x" type="button">Close ✕</button></div>
+  <div class="lb-body" id="lb-body"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+{
+const world=document.getElementById('world');
+const S={};
+document.querySelectorAll('.st').forEach(s=>{const x=+s.dataset.x,y=+s.dataset.y;S[s.dataset.id]={el:s,x,y};s.style.left=x*100+'vw';s.style.top=`calc(${y} * 100dvh)`});
+const NAME={start:'Start',choice:'Choice',experience:'Experience summary','tke-data':'TK Elevator · Data Analyst',nelogica:'Nelogica','tke-ba':'TK Elevator · BA / RE',portfolio:'Portfolio summary',nubo:'Nubo Data Panel',tuteli:'Tuteli',wss:'WSS Sguardo',goal:'Where I want to go',now:'Today'};
+const LABEL={choice:{up:'Professional experience',down:'Portfolio'},goal:{right:'Start over'}};
+const SHORT={start:'Start',choice:'Choice',experience:'Summary','tke-data':'TKE 2021',nelogica:'Nelogica','tke-ba':'TKE now',portfolio:'Summary',nubo:'Nubo',tuteli:'Tuteli',wss:'WSS',goal:'Goal',now:'Today'};
+const SLABEL={choice:{up:'Experience',down:'Portfolio'},goal:{right:'Restart'},now:{up:'Experience',down:'Portfolio'}};
+const NOBTN={start:{right:1}}; // the start page already has its own button and a clickable start event; the arrow key still works
+const SIDE={'tke-data':'TK Elevator 2021','tke-ba':'TK Elevator now',nubo:'Nubo Data Panel',wss:'WSS Sguardo',start:'Start'}; // compact labels for the side buttons on large screens
+const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+const ARW={left:SV('M19 12H5M11 6l-6 6 6 6'),up:SV('M12 19V5M6 11l6-6 6 6'),down:SV('M12 5v14M6 13l6 6 6-6'),right:SV('M5 12h14M13 6l6 6-6 6')},ICON={goal:{right:SV('M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8M21 3v5h-5')}};
+const N={
+ start:{right:'choice'},
+ choice:{left:'start',up:'experience',down:'portfolio'},
+ experience:{up:'tke-data',down:'choice',right:'now'},
+ 'tke-data':{right:'nelogica',down:'experience'},
+ nelogica:{left:'tke-data',right:'tke-ba',down:'experience'},
+ 'tke-ba':{left:'nelogica',down:'experience'},
+ portfolio:{down:'nubo',up:'choice',right:'now'},
+ nubo:{right:'tuteli',up:'portfolio'},
+ tuteli:{left:'nubo',right:'wss',up:'portfolio'},
+ wss:{left:'tuteli',up:'portfolio'},
+ now:{up:'experience',down:'portfolio',right:'goal'},
+ goal:{left:'now',right:'start'}
+};
+const SEC={experience:'experience','tke-data':'experience',nelogica:'experience','tke-ba':'experience',portfolio:'portfolio',nubo:'portfolio',tuteli:'portfolio',wss:'portfolio'};
+const PATH=[['start','Start'],['choice','Choice'],['experience','Experience'],['portfolio','Portfolio'],['now','Today'],['goal','Goal']];
+
+/* diagram lines, measured from the shapes so every flow touches its symbol */
+const svg=document.getElementById('flows'),FL=document.getElementById('fl');
+const q=sel=>document.querySelector(sel);
+const box=el=>{const r=el.getBoundingClientRect(),o=svg.getBoundingClientRect(),x=r.left-o.left,y=r.top-o.top;return{x,y,w:r.width,h:r.height,cx:x+r.width/2,cy:y+r.height/2,r:x+r.width,b:y+r.height}};
+const path=pts=>{ // shorten the last segment so the arrow tip lands on the target
+ const p=pts.map(a=>a.slice()),n=p.length-1,dx=p[n][0]-p[n-1][0],dy=p[n][1]-p[n-1][1],L=Math.hypot(dx,dy)||1,s=Math.min(4,L/2);
+ p[n][0]-=dx/L*s;p[n][1]-=dy/L*s;return 'M'+p.map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')};
+const elbowV=(x1,y1,x2,y2)=>Math.abs(x1-x2)<1?[[x1,y1],[x2,y2]]:[[x1,y1],[x1,(y1+y2)/2],[x2,(y1+y2)/2],[x2,y2]];
+function draw(){
+ const st=box(q('.ev.s')),gw=box(q('.gw')),et=box(q('[data-id=experience] .task')),pt=box(q('[data-id=portfolio] .task')),en=box(q('.ev.e')),tip=5,out=[];
+ const seq=pts=>out.push(`<path class="sq" d="${path(pts)}" marker-end="url(#ah)"/>`);
+ const as=(x1,y1,x2,y2)=>out.push(`<path class="as" d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}"/>`);
+ const cs=box(q('[data-id=choice]')),tm=box(q('.ev.tm')),tt=box(q('.duo.today>div:last-child')),ns=box(q('[data-id=now]'));
+ const mx=Math.max(st.r+20,(cs.x+gw.x)/2);
+ seq(Math.abs(st.cy-gw.cy)<1?[[st.r,st.cy],[gw.x+tip,gw.cy]]:[[st.r,st.cy],[mx,st.cy],[mx,gw.cy],[gw.x+tip,gw.cy]]);
+ seq(elbowV(gw.cx,gw.y+tip,et.cx,et.b));
+ seq(elbowV(gw.cx,gw.b-tip,pt.cx,pt.y));
+ seq([[et.r,et.cy],[tm.cx,et.cy],[tm.cx,tm.y]]);
+ // when the page sits under the timer (small screens), the flow from the portfolio climbs the left gutter instead
+ if(tt.y>=tm.b-1){const X=ns.x+13;seq([[pt.r,pt.cy],[X,pt.cy],[X,tm.cy],[tm.x,tm.cy]])}
+ else seq([[pt.r,pt.cy],[tm.cx,pt.cy],[tm.cx,tm.b]]);
+ const gx=(tm.r+en.x)/2;
+ seq(Math.abs(tm.cy-en.cy)<1?[[tm.r,tm.cy],[en.x,en.cy]]:[[tm.r,tm.cy],[gx,tm.cy],[gx,en.cy],[en.x,en.cy]]);
+ const ao=(x1,y1,x2,y2)=>out.push(`<path class="as" d="M${elbowV(x1,y1,x2,y2).map(a=>a[0].toFixed(1)+' '+a[1].toFixed(1)).join('L')}"/>`);
+ // one association to the left, one straight on, one to the right, so the dotted lines never share a segment
+ ['tke-data','nelogica','tke-ba'].forEach((id,i)=>{const o=box(q(`[data-id="${id}"] .obj`)),x=et.cx+(i-1)*et.w*.22;ao(x,et.y,i===1?x:o.cx,o.b)});
+ ['nubo','tuteli','wss'].forEach((id,i)=>{const o=box(q(`[data-id="${id}"] .obj`)),x=pt.cx+(i-1)*pt.w*.22;ao(x,pt.b,i===1?x:o.cx,o.y)});
+ FL.innerHTML=out.join('');
+}
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+const ro=new ResizeObserver(redraw);document.querySelectorAll('.ev,.gw,.task,.obj,.duo').forEach(e=>ro.observe(e));
+window.addEventListener('resize',redraw);
+document.querySelectorAll('.st').forEach(s=>s.addEventListener('scroll',redraw,{passive:true}));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
+
+const P=document.getElementById('path');
+P.innerHTML=PATH.map(([id,l])=>`<button type="button" data-go="${id}">${l}</button>`).join('');
+const D={};['left','up','down','right'].forEach(k=>D[k]=document.getElementById('d-'+k));
+let cur=null,anim=null;
+const T=(x,y)=>`translate3d(${-x*100}vw, calc(${-y} * 100dvh), 0)`;
+// moves that follow the sequence flow around its corner instead of cutting across
+const VIA={'experience>now':[[2,-1]],'now>experience':[[2,-1]],'portfolio>now':[[2,1]],'now>portfolio':[[2,1]],
+ 'experience>goal':[[2,-1],[2,0]],'goal>experience':[[2,0],[2,-1]],'portfolio>goal':[[2,1],[2,0]],'goal>portfolio':[[2,0],[2,1]],
+ 'experience>tke-data':[[1,-1.5],[0,-1.5]],'tke-data>experience':[[0,-1.5],[1,-1.5]],'experience>tke-ba':[[1,-1.5],[2,-1.5]],'tke-ba>experience':[[2,-1.5],[1,-1.5]],
+ 'portfolio>nubo':[[1,1.5],[0,1.5]],'nubo>portfolio':[[0,1.5],[1,1.5]],'portfolio>wss':[[1,1.5],[2,1.5]],'wss>portfolio':[[2,1.5],[1,1.5]]};
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(id,instant,hist){ // hist: "push" (default, the visitor moved), "replace" (first load), "pop" (back/forward: the entry already exists)
+ if(!S[id]||id===cur)return;
+ const prev=cur;cur=id;
+ const to=[S[id].x,S[id].y];let dur=0;
+ if(instant||!prev||still()){if(anim)anim.cancel();world.style.transform=T(...to)}
+ else{
+  const now=getComputedStyle(world).transform;if(anim)anim.cancel();
+  const pts=[[S[prev].x,S[prev].y],...(VIA[prev+'>'+id]||[]),to],L=[0];
+  for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+  const tot=L[L.length-1]||1;
+  const kf=pts.map((p,i)=>({transform:i===0&&now!=='none'?now:T(...p),offset:L[i]/tot}));
+  world.style.transform=T(...to);
+  dur=Math.min(2000,650+tot*480);
+  anim=world.animate(kf,{duration:dur,easing:'cubic-bezier(.65,0,.35,1)'});
+ }
+ for(const k in S)S[k].el.inert=k!==id;
+ const top=SEC[id]||id;
+ P.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===top?'true':'false'));
+ for(const k in D){const t=N[id][k];D[k].hidden=!t||!!(NOBTN[id]&&NOBTN[id][k]);if(t){const ic=D[k].querySelector('i'),sv=ICON[id]&&ICON[id][k];ic.innerHTML=sv||ARW[k];const l=(LABEL[id]&&LABEL[id][k])||NAME[t],side=k==='left'||k==='right';D[k].querySelector('.l').textContent=side?((LABEL[id]&&LABEL[id][k])||SIDE[t]||SHORT[t]):l;D[k].querySelector('.s').textContent=(SLABEL[id]&&SLABEL[id][k])||SHORT[t];D[k].setAttribute('aria-label',l)}}
+ document.getElementById('dock').classList.toggle('empty',Object.values(D).every(b=>b.hidden));
+ if(location.hash.slice(1)!==id){if((hist||'push')==='push')history.pushState(null,'','#'+id);else history.replaceState(null,'','#'+id)}
+ if(!instant)setTimeout(()=>{if(cur===id)S[id].el.focus({preventScroll:true})},dur+60);
+}
+const move=dir=>{const t=N[cur]&&N[cur][dir];t&&go(t)};
+// lightbox
+const lb=document.getElementById('lb'),li=document.getElementById('lb-img'),lc=document.getElementById('lb-cap'),lbody=document.getElementById('lb-body');
+let back=null;
+const closeLb=()=>{lb.hidden=true;li.src='';back&&back.focus({preventScroll:true})};
+const openLb=b=>{back=b;const im=b.querySelector('img');li.src=b.dataset.zoom;li.alt=im?im.alt:b.textContent;lc.textContent=li.alt;lb.hidden=false;lbody.scrollTo(0,0);document.getElementById('lb-x').focus()};
+document.getElementById('lb-x').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbody)closeLb()});
+li.addEventListener('click',()=>li.classList.toggle('full'));
+
+document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-zoom]');if(z){openLb(z);return}
+ const t=e.target.closest('[data-to]');if(t){const s=t.closest('.sheet'),el=document.getElementById(t.dataset.to);s.scrollTo({top:el.offsetTop-70,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ const b=e.target.closest('[data-go],[data-dir]');if(!b)return;
+ b.dataset.go?go(b.dataset.go):move(b.dataset.dir);
+});
+const tall=el=>el.scrollHeight>el.clientHeight+2,atEdge=(el,dir)=>dir==='up'?el.scrollTop<=0:el.scrollTop+el.clientHeight>=el.scrollHeight-2;
+const KEYS={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};
+document.addEventListener('keydown',e=>{
+ if(!lb.hidden){if(e.key==='Escape')closeLb();return}
+ const dir=KEYS[e.key];if(!dir)return;
+ // inside a sheet, up/down scroll the sheet unless it is already at that edge
+ // the same for a station whose content is taller than the screen (short windows, phones held sideways)
+ if(dir==='up'||dir==='down'){const ae=document.activeElement,sh=ae&&ae.closest&&ae.closest('.sheet');if(sh&&!atEdge(sh,dir))return;const st=S[cur]&&S[cur].el;if(st&&tall(st)&&!atEdge(st,dir))return}
+ e.preventDefault();move(dir);
+});
+let tx=null,ty=null,inSheet=false,tst=null,eUp=false,eDown=false;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;inSheet=!!e.target.closest('.sheet,.lb');
+ // a swipe inside a station that scrolls only changes station if it started at that edge
+ const s=e.target.closest('.st');tst=s&&tall(s)?s:null;eUp=!tst||atEdge(tst,'up');eDown=!tst||atEdge(tst,'down')},{passive:true});
+document.addEventListener('touchend',e=>{if(tx==null||!lb.hidden)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?'right':'left');
+ else if(!inSheet&&Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)*1.5){const d=dy<0?'down':'up';if(d==='down'?eDown:eUp)move(d)}},{passive:true});
+// back/forward, and a hash typed or linked by hand: popstate fires for both, so hashchange is not needed (it would run go twice)
+window.addEventListener('popstate',()=>{const h=location.hash.slice(1);go(S[h]?h:'start',false,'pop')});
+
+// WSS data
+const W=[
+ ["Sprint 0","",[["Setup",["Scope","Mockups"]]]],
+ ["Sprint 1","27 Mar – 17 Apr",[["Projects",["View list","View in detail"]],["Documents",["Create, edit, delete","View list","Take notes in meetings","Google Drive integration","Link to assets"]],["Assets",["Create, edit, delete","View list"]]]],
+ ["Sprint 2","17 Apr – 15 May",[["Projects",["Create and edit"]],["Companies",["Create, edit, delete"]],["Findings",["Create, edit, delete","View list","Link to assets","Link to documents","Categorize","Add examples"]],["Risks",["Create, edit, delete","View list","Link to assets","Link to findings","Estimate damage","Estimate probability"]]]],
+ ["Sprint 3","15 May – 5 Jun",[["Login",["Use WSS account","Logout"]],["Report",["Generate automatically"]]]],
+ ["Sprint 4","5 – 26 Jun",[["Projects",["+Export and delete"]],["Risks",["+AI suggestions"]],["Report",["+Customize","+Two-level report","+AI summary"]]]]
+];
+document.getElementById('wbs').innerHTML=W.map(([s,d,eps])=>`<div class="c"><h4>${s}</h4><small>${d||'Setup'}</small>${eps.map(([e,it])=>`<div class="ep">${e}</div><ul>${it.map(t=>t[0]=='+'?`<li class="add">${t.slice(1)}</li>`:`<li>${t}</li>`).join('')}</ul>`).join('')}</div>`).join('');
+const C=[["The project created real value for the organization",5,5],["Deliveries met the business's expectations and needs",5,5],["Satisfied with the team's communication",4.5,5],["Decisions were well founded and communicated",4,5],["Satisfied with how the solution evolved",null,5]];
+document.getElementById('cmp').innerHTML=C.map(([q,a,b])=>`<div><div class="q">${q}</div>${a==null?'':`<div class="r"><span>Sprint 1</span><div class="t"><i style="width:${a*20}%"></i></div><b>${a.toFixed(1)}</b></div>`}<div class="r"><span>Sprint 4</span><div class="t"><i class="a" style="width:${b*20}%"></i></div><b>${b.toFixed(1)}</b></div></div>`).join('');
+
+const h0=location.hash.slice(1);go(S[h0]?h0:'start',true,'replace');draw();
+}
+</script>
+</body>
+</html>
